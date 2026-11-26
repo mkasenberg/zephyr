@@ -376,7 +376,7 @@ static void send_pending_adv(struct k_work *work)
 	 */
 	if (atomic_test_bit(ext_adv->flags, ADV_FLAG_ACTIVE) &&
 	    !atomic_test_bit(ext_adv->flags, ADV_FLAG_PROXY)) {
-		LOG_DBG("Advertiser is busy, waiting for the current advertising to end");
+		LOG_WRN("Advertiser is busy, waiting for the current advertising to end");
 		return;
 	}
 
