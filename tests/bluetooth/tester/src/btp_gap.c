@@ -79,6 +79,9 @@ static void btp_gap_connected(struct bt_conn *conn, uint8_t err)
 
 	bt_conn_get_info(conn, &info);
 
+	/* TEST ONLY: crash before the connected event, do not merge */
+	k_panic();
+
 	(void)memset(&ev, 0, sizeof(ev));
 
 	if (bt_conn_is_type(conn, BT_CONN_TYPE_LE)) {
